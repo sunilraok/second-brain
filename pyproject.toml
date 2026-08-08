@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "second-brain"
+version = "0.1.0"
+description = "A starter personal knowledge assistant: RAG over your markdown notes using LangChain, local embeddings, and Claude."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+  "langchain-core>=0.3",
+  "langchain-anthropic>=1.5",
+  "langchain-chroma>=1.1",
+  "langchain-huggingface>=1.2",
+  "langchain-text-splitters>=1.0",
+  "sentence-transformers>=5.2",
+  "chromadb>=1.0",
+  "typer>=0.27",
+  "python-dotenv>=1.0",
+]
+
+[project.scripts]
+second-brain = "second_brain.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/second_brain"]
