@@ -5,13 +5,13 @@ build-backend = "hatchling.build"
 [project]
 name = "second-brain"
 version = "0.1.0"
-description = "A starter personal knowledge assistant: RAG over your markdown notes using LangChain, local embeddings, and Claude."
+description = "A starter personal knowledge assistant: fully local RAG over your markdown notes using LangChain, local embeddings, and a local Ollama model."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 dependencies = [
   "langchain-core>=0.3",
-  "langchain-anthropic>=1.5",
+  "langchain-ollama>=0.3",
   "langchain-chroma>=1.1",
   "langchain-huggingface>=1.2",
   "langchain-text-splitters>=1.0",

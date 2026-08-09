@@ -1,10 +1,10 @@
 from pathlib import Path
 
-from langchain_anthropic import ChatAnthropic
 from langchain_core.documents import Document
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
+from langchain_ollama import ChatOllama
 
 from second_brain import config
 from second_brain.store import get_vectorstore
@@ -21,8 +21,8 @@ _prompt = ChatPromptTemplate.from_messages(
 )
 
 
-def get_llm() -> ChatAnthropic:
-    return ChatAnthropic(model=config.ANTHROPIC_MODEL, temperature=0)
+def get_llm() -> ChatOllama:
+    return ChatOllama(model=config.OLLAMA_MODEL, base_url=config.OLLAMA_BASE_URL, temperature=0)
 
 
 def retrieve(query: str, k: int | None = None) -> list[Document]:

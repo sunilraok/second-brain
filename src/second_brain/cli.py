@@ -1,16 +1,21 @@
+import urllib.request
+
 import typer
 
 from second_brain import config
 from second_brain.ingest import run_ingest
 from second_brain.qa import answer_question, chat_turn
 
-app = typer.Typer(help="second-brain: a local RAG assistant over your personal notes")
+app = typer.Typer(help="second-brain: a fully local RAG assistant over your personal notes")
 
 
-def _check_api_key():
-    if not config.ANTHROPIC_API_KEY:
+def _check_ollama():
+    try:
+        urllib.request.urlopen(config.OLLAMA_BASE_URL, timeout=2)
+    except Exception:
         typer.secho(
-            "ANTHROPIC_API_KEY is not set. Copy .env.example to .env and fill it in.",
+            f"Can't reach Ollama at {config.OLLAMA_BASE_URL}. "
+            "Is it running? Try: brew services start ollama",
             fg=typer.colors.RED,
         )
         raise typer.Exit(1)
@@ -40,7 +45,7 @@ def ingest():
 @app.command()
 def ask(question: str):
     """Ask a one-shot question against your indexed notes."""
-    _check_api_key()
+    _check_ollama()
     _check_index()
     answer, sources = answer_question(question)
     typer.echo(answer)
@@ -54,7 +59,7 @@ def ask(question: str):
 @app.command()
 def chat():
     """Interactive multi-turn chat over your indexed notes."""
-    _check_api_key()
+    _check_ollama()
     _check_index()
     typer.echo("second-brain chat -- type 'exit' or Ctrl+D to quit.")
 
